@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indian Number Plate Recognition</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="dot"></span> Number Plate Recognition <small>India</small></div>
+  <div id="statusbar" class="statusbar"></div>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button class="tab active" data-tab="t1" role="tab">1 · Database</button>
+  <button class="tab" data-tab="t2" role="tab">2 · Capture / Upload</button>
+  <button class="tab" data-tab="t3" role="tab">3 · Results <span id="badge" class="badge" hidden>0</span></button>
+</nav>
+
+<main>
+<!-- ================= TAB 1 ================= -->
+<section id="t1" class="panel active">
+  <h2>Choose your database</h2>
+  <p class="muted">Pick where vehicle details come from. You can change this any time.</p>
+  <div class="cards">
+    <label class="card choice" id="c-custom">
+      <input type="radio" name="mode" value="custom">
+      <h3>Custom database (Excel / CSV)</h3>
+      <p>Upload your own sheet, e.g. all <b>KA 51 XXXX</b> vehicles with owner name, make, model. Matches are exact, with a "closest plate" fallback for OCR slips.</p>
+    </label>
+    <label class="card choice" id="c-real">
+      <input type="radio" name="mode" value="real">
+      <h3>Real-world (any state)</h3>
+      <p>Detects plates from <b>any Indian state</b> and decodes state + RTO. Owner and vehicle details come from a <b>licensed provider</b> you connect (see README) - they are not public data.</p>
+    </label>
+  </div>
+
+  <div id="custom-box" class="box" hidden>
+    <h3>Upload Excel / CSV</h3>
+    <div class="row">
+      <input type="file" id="dbfile" accept=".xlsx,.xls,.xlsm,.csv">
+      <button class="btn" id="btn-upload">Read file</button>
+      <button class="btn ghost" id="btn-sample">Use sample KA51 database</button>
+      <a class="link" href="/api/db/sample-file">Download sample Excel</a>
+    </div>
+    <div id="mapper" hidden>
+      <div class="row">
+        <label>Plate-number column
+          <select id="colsel"></select>
+        </label>
+        <button class="btn primary" id="btn-load">Load database</button>
+      </div>
+      <div class="tablewrap"><table id="preview"></table></div>
+    </div>
+  </div>
+
+  <div id="real-box" class="box" hidden>
+    <h3>Real-world mode</h3>
+    <p id="real-msg"></p>
+  </div>
+
+  <div id="db-msg" class="msg" role="status"></div>
+</section>
+
+<!-- ================= TAB 2 ================= -->
+<section id="t2" class="panel">
+  <h2>Capture or upload</h2>
+  <div class="seg" role="tablist">
+    <button class="segbtn active" data-src="upload">Upload image</button>
+    <button class="segbtn" data-src="camera">Use camera</button>
+  </div>
+
+  <div id="src-upload" class="box">
+    <div id="drop" class="drop">
+      <p><b>Drop a vehicle photo here</b> or click to choose</p>
+      <input type="file" id="imgfile" accept="image/*" multiple hidden>
+    </div>
+  </div>
+
+  <div id="src-camera" class="box" hidden>
+    <video id="video" autoplay playsinline muted></video>
+    <div class="row">
+      <button class="btn" id="btn-cam">Start camera</button>
+      <button class="btn primary" id="btn-snap" disabled>Capture &amp; detect</button>
+    </div>
+    <canvas id="canvas" hidden></canvas>
+  </div>
+
+  <div id="queue" class="queue"></div>
+  <div id="det-msg" class="msg" role="status"></div>
+</section>
+
+<!-- ================= TAB 3 ================= -->
+<section id="t3" class="panel">
+  <div class="row between">
+    <h2>Processed images</h2>
+    <button class="btn ghost" id="btn-clear">Clear all</button>
+  </div>
+  <p class="muted">Click a processed image to open the plate details.</p>
+  <div id="gallery" class="gallery"></div>
+  <div id="empty" class="muted">No results yet - upload or capture an image in tab 2.</div>
+</section>
+</main>
+
+<div id="modal" class="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true">
+    <button class="x" id="modal-x" aria-label="Close">&times;</button>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

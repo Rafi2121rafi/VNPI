@@ -1,0 +1,4 @@
+# Optional extras for your own PC (YOLO plate model / Tesseract fallback)
+-r requirements.txt
+ultralytics>=8.3
+pytesseract>=0.3.10

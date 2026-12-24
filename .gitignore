@@ -1,0 +1,9 @@
+.venv/
+.venv-1/
+__pycache__/
+*.pyc
+uploads/*
+static/processed/*
+!uploads/.gitkeep
+!static/processed/.gitkeep
+.streamlit/secrets.toml
